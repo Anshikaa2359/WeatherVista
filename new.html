@@ -1,0 +1,366 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherVista</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #60a5fa;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .weather-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .weather-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .temp-display {
+            font-size: 5rem;
+            font-weight: 300;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .weather-icon {
+            font-size: 5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .search-box {
+            transition: all 0.3s ease;
+        }
+        
+        .search-box:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+        
+        .forecast-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .forecast-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        .animate-gradient {
+            background: linear-gradient(-45deg, #3b82f6, #60a5fa, #93c5fd, #bfdbfe);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="w-full max-w-2xl">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">WeatherVista</h1>
+            <p class="text-gray-600">Beautiful weather forecasts for your location</p>
+        </header>
+
+       
+        <div class="mb-8">
+            <div class="relative flex items-center">
+                <input type="text" 
+                       id="locationInput"
+                       class="search-box w-full p-4 pl-12 rounded-full border-none shadow-md focus:outline-none"
+                       placeholder="Search for a city..." 
+                       autocomplete="off">
+                <i class="fas fa-search text-gray-500 absolute left-4"></i>
+                <button id="searchBtn" class="absolute right-0 mr-4 p-2 text-white bg-blue-500 rounded-full hover:bg-blue-600 transition duration-300">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        
+        <div class="weather-card p-8 mb-8 animate-gradient">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="text-center md:text-left mb-6 md:mb-0">
+                    <h2 class="text-2xl font-semibold text-white mb-2" id="currentLocation">New York, US</h2>
+                    <p class="text-white opacity-80" id="currentDate">Saturday, June 10</p>
+                    <div class="flex items-center justify-center md:justify-start mt-4">
+                        <div class="weather-icon">
+                            <i id="weatherMainIcon" class="fas fa-sun"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-white uppercase font-medium" id="weatherCondition">Sunny</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="temp-display mb-2">
+                        <span id="currentTemp">72</span><span class="text-3xl align-top">°F</span>
+                    </div>
+                    <div class="text-white">
+                        H: <span id="highTemp">78</span>° L: <span id="lowTemp">65</span>°
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-4 gap-4 mt-8">
+                <div class="bg-white bg-opacity-20 rounded-lg p-3 text-center">
+                    <p class="text-white text-sm mb-1">Humidity</p>
+                    <p class="text-white font-medium" id="humidity">65%</p>
+                </div>
+                <div class="bg-white bg-opacity-20 rounded-lg p-3 text-center">
+                    <p class="text-white text-sm mb-1">Wind</p>
+                    <p class="text-white font-medium" id="windSpeed">8 mph</p>
+                </div>
+                <div class="bg-white bg-opacity-20 rounded-lg p-3 text-center">
+                    <p class="text-white text-sm mb-1">Pressure</p>
+                    <p class="text-white font-medium" id="pressure">1012 hPa</p>
+                </div>
+                <div class="bg-white bg-opacity-20 rounded-lg p-3 text-center">
+                    <p class="text-white text-sm mb-1">Visibility</p>
+                    <p class="text-white font-medium" id="visibility">10 mi</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="mb-8">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Hourly Forecast</h3>
+            <div class="flex overflow-x-auto space-x-4 pb-4 scrollbar-hide">
+                <div class="forecast-card p-4 min-w-[100px] text-center">
+                    <p class="text-gray-600 text-sm">Now</p>
+                    <div class="weather-icon">
+                        <i class="fas fa-sun text-xl"></i>
+                    </div>
+                    <p class="font-medium text-gray-800">72°</p>
+                </div>
+                <div class="forecast-card p-4 min-w-[100px] text-center">
+                    <p class="text-gray-600 text-sm">1 PM</p>
+                    <div class="weather-icon">
+                        <i class="fas fa-sun text-xl"></i>
+                    </div>
+                    <p class="font-medium text-gray-800">75°</p>
+                </div>
+                <div class="forecast-card p-4 min-w-[100px] text-center">
+                    <p class="text-gray-600 text-sm">2 PM</p>
+                    <div class="weather-icon">
+                        <i class="fas fa-sun text-xl"></i>
+                    </div>
+                    <p class="font-medium text-gray-800">76°</p>
+                </div>
+                <div class="forecast-card p-4 min-w-[100px] text-center">
+                    <p class="text-gray-600 text-sm">3 PM</p>
+                    <div class="weather-icon">
+                        <i class="fas fa-sun text-xl"></i>
+                    </div>
+                    <p class="font-medium text-gray-800">77°</p>
+                </div>
+                <div class="forecast-card p-4 min-w-[100px] text-center">
+                    <p class="text-gray-600 text-sm">4 PM</p>
+                    <div class="weather-icon">
+                        <i class="fas fa-cloud-sun text-xl"></i>
+                    </div>
+                    <p class="font-medium text-gray-800">78°</p>
+                </div>
+                <div class="forecast-card p-4 min-w-[100px] text-center">
+                    <p class="text-gray-600 text-sm">5 PM</p>
+                    <div class="weather-icon">
+                        <i class="fas fa-cloud-sun text-xl"></i>
+                    </div>
+                    <p class="font-medium text-gray-800">77°</p>
+                </div>
+                <div class="forecast-card p-4 min-w-[100px] text-center">
+                    <p class="text-gray-600 text-sm">6 PM</p>
+                    <div class="weather-icon">
+                        <i class="fas fa-cloud text-xl"></i>
+                    </div>
+                    <p class="font-medium text-gray-800">76°</p>
+                </div>
+            </div>
+        </div>
+
+       
+        <div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">7-Day Forecast</h3>
+            <div class="space-y-3">
+                <div class="forecast-card p-4 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <p class="text-gray-800 font-medium w-24">Today</p>
+                        <div class="weather-icon mr-4">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm">Sunny</p>
+                    </div>
+                    <div class="text-gray-800 font-medium">
+                        <span>72°</span> / <span class="text-gray-500">65°</span>
+                    </div>
+                </div>
+                <div class="forecast-card p-4 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <p class="text-gray-800 font-medium w-24">Mon</p>
+                        <div class="weather-icon mr-4">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm">Mostly sunny</p>
+                    </div>
+                    <div class="text-gray-800 font-medium">
+                        <span>74°</span> / <span class="text-gray-500">66°</span>
+                    </div>
+                </div>
+                <div class="forecast-card p-4 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <p class="text-gray-800 font-medium w-24">Tue</p>
+                        <div class="weather-icon mr-4">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm">Partly cloudy</p>
+                    </div>
+                    <div class="text-gray-800 font-medium">
+                        <span>73°</span> / <span class="text-gray-500">67°</span>
+                    </div>
+                </div>
+                <div class="forecast-card p-4 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <p class="text-gray-800 font-medium w-24">Wed</p>
+                        <div class="weather-icon mr-4">
+                            <i class="fas fa-cloud-rain"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm">Rain showers</p>
+                    </div>
+                    <div class="text-gray-800 font-medium">
+                        <span>70°</span> / <span class="text-gray-500">65°</span>
+                    </div>
+                </div>
+                <div class="forecast-card p-4 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <p class="text-gray-800 font-medium w-24">Thu</p>
+                        <div class="weather-icon mr-4">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm">Partly cloudy</p>
+                    </div>
+                    <div class="text-gray-800 font-medium">
+                        <span>71°</span> / <span class="text-gray-500">64°</span>
+                    </div>
+                </div>
+                <div class="forecast-card p-4 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <p class="text-gray-800 font-medium w-24">Fri</p>
+                        <div class="weather-icon mr-4">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm">Sunny</p>
+                    </div>
+                    <div class="text-gray-800 font-medium">
+                        <span>75°</span> / <span class="text-gray-500">67°</span>
+                    </div>
+                </div>
+                <div class="forecast-card p-4 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <p class="text-gray-800 font-medium w-24">Sat</p>
+                        <div class="weather-icon mr-4">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm">Sunny</p>
+                    </div>
+                    <div class="text-gray-800 font-medium">
+                        <span>76°</span> / <span class="text-gray-500">68°</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="mt-12 text-center text-gray-600 text-sm pb-4">
+        <p>© 2023 WeatherVista. All rights reserved.</p>
+    </footer>
+
+    <script>
+        
+        function updateCurrentDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date();
+            document.getElementById('currentDate').textContent = today.toLocaleDateString('en-US', options);
+        }
+        
+      
+        function handleSearch() {
+            const location = document.getElementById('locationInput').value.trim();
+            if (location) {
+              
+                document.getElementById('currentLocation').textContent = location;
+                
+               
+                const randomWeather = Math.random();
+                if (randomWeather < 0.3) {
+                    setWeatherData('Sunny', 'fa-sun', 75, 82, 68, 45, 5, 1015, 10);
+                } else if (randomWeather < 0.6) {
+                    setWeatherData('Cloudy', 'fa-cloud', 68, 72, 63, 65, 8, 1010, 7);
+                } else if (randomWeather < 0.9) {
+                    setWeatherData('Rainy', 'fa-cloud-rain', 62, 65, 58, 85, 12, 1005, 5);
+                } else {
+                    setWeatherData('Thunderstorm', 'fa-bolt', 58, 62, 55, 90, 15, 1000, 3);
+                }
+            }
+        }
+        
+       
+        function setWeatherData(condition, icon, temp, high, low, humidity, wind, pressure, visibility) {
+            document.getElementById('weatherCondition').textContent = condition;
+            document.getElementById('weatherMainIcon').className = `fas ${icon}`;
+            document.getElementById('currentTemp').textContent = temp;
+            document.getElementById('highTemp').textContent = high;
+            document.getElementById('lowTemp').textContent = low;
+            document.getElementById('humidity').textContent = `${humidity}%`;
+            document.getElementById('windSpeed').textContent = `${wind} mph`;
+            document.getElementById('pressure').textContent = `${pressure} hPa`;
+            document.getElementById('visibility').textContent = `${visibility} mi`;
+        }
+        
+        
+        document.getElementById('searchBtn').addEventListener('click', handleSearch);
+        document.getElementById('locationInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleSearch();
+        });
+        
+       
+        updateCurrentDate();
+        setWeatherData('Sunny', 'fa-sun', 72, 78, 65, 65, 8, 1012, 10);
+        
+     
+        const hour = new Date().getHours();
+        if (hour >= 6 && hour < 18) {
+            document.querySelector('.animate-gradient').style.background = 'linear-gradient(-45deg, #3b82f6, #60a5fa, #93c5fd, #bfdbfe)';
+        } else {
+            document.querySelector('.animate-gradient').style.background = 'linear-gradient(-45deg, #1e3a8a, #1e40af, #1d4ed8, #3b82f6)';
+        }
+    </script>
+</body>
+</html>
